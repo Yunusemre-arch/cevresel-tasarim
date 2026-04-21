@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Endonezya: Ekolojik Kırılganlık ve Restoratif Mimari</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafaf9; 
+            color: #292524; 
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px; 
+            max-height: 450px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .active-tab-btn {
+            border-bottom: 4px solid #0ea5e9;
+            color: #0ea5e9;
+            font-weight: 600;
+        }
+
+        .css-diagram-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 2rem;
+            background-color: #f3f4f6;
+            border-radius: 0.75rem;
+            border: 1px dashed #cbd5e1;
+        }
+        .diagram-box {
+            padding: 1.25rem 2rem;
+            border-radius: 0.5rem;
+            color: white;
+            font-weight: 600;
+            text-align: center;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .diagram-arrow {
+            width: 4px;
+            height: 30px;
+            background-color: #94a3b8;
+            position: relative;
+        }
+        .diagram-arrow::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: -6px;
+            border-width: 8px 8px 0;
+            border-style: solid;
+            border-color: #94a3b8 transparent transparent transparent;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- Chosen Palette: Warm Earth & Tropical Ocean (Neutral #fafaf9, Text #292524, Accent Blue #0ea5e9, Accent Orange #f97316, Accent Green #84cc16) -->
+    
+    <!-- Application Structure Plan: The SPA uses a Tabbed Dashboard structure. Instead of a long, overwhelming scroll, information is divided into three logical phases matching the report's narrative: 1. Context & Vulnerability (The Problem), 2. Restorative Architecture (The Physical Solution), 3. Inclusive Design (The Social Solution). This allows users to explore specific aspects of the report at their own pace. A fixed header provides context, and interactive charts within tabs allow deep dives into data. -->
+    
+    <!-- Visualization & Content Choices:
+    1. Jakarta Subsidence (Line Chart, Chart.js) -> Goal: Change/Trend. Shows the urgent disparity between sinking land and rising seas. No SVG.
+    2. Kampung Vulnerability (Radar Chart, Chart.js) -> Goal: Compare. Highlights the inequality in resilience between informal and formal settlements across 5 metrics. No SVG.
+    3. Material Impact (Bar Chart, Chart.js) -> Goal: Compare. Visually proves why Bamboo is superior to Concrete in this specific climate context. No SVG.
+    4. Architectural Shift (CSS Diagram) -> Goal: Organize/Process. Shows the evolution from defensive to restorative architecture without using external images. No SVG/Mermaid. 
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="w-4 h-4 bg-sky-500 rounded-full"></div>
+                    <span class="font-bold text-xl tracking-tight text-stone-800">Küresel Güney Araştırmaları</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 text-center">
+        <span class="text-sky-600 font-bold tracking-wider uppercase text-sm mb-2 block">Etkileşimli Araştırma Raporu</span>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-stone-900 mb-6 leading-tight">
+            Endonezya: Ekolojik Paradoks ve <br> <span class="text-sky-500">Restoratif Mimari</span>
+        </h1>
+        <p class="text-lg md:text-xl text-stone-600 max-w-3xl mx-auto leading-relaxed">
+            Küresel Güney'in ekonomik motorlarından Endonezya, iklim krizi ve kontrolsüz kentleşmenin en ağır bedellerini ödüyor. Bu platform, ülkenin ekolojik kırılganlıklarını ve mimarinin doğayı onaran, toplumu kapsayan gücünü analiz etmektedir.
+        </p>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24">
+        
+        <div class="bg-white rounded-xl shadow-lg border border-stone-200 overflow-hidden">
+            <div class="flex flex-col sm:flex-row border-b border-stone-200 bg-stone-50 overflow-x-auto">
+                <button class="tab-btn active-tab-btn flex-1 py-4 px-6 text-center text-stone-600 hover:text-sky-600 transition-colors whitespace-nowrap" data-target="tab-kirilganlik">
+                    1. Ekolojik Kırılganlıklar
+                </button>
+                <button class="tab-btn flex-1 py-4 px-6 text-center text-stone-600 hover:text-sky-600 transition-colors whitespace-nowrap" data-target="tab-restoratif">
+                    2. Restoratif Mimari
+                </button>
+                <button class="tab-btn flex-1 py-4 px-6 text-center text-stone-600 hover:text-sky-600 transition-colors whitespace-nowrap" data-target="tab-kapsayici">
+                    3. Kapsayıcı Tasarım
+                </button>
+            </div>
+
+            <div class="p-6 md:p-10">
+                
+                <div id="tab-kirilganlik" class="tab-content active">
+                    <div class="mb-10">
+                        <h2 class="text-2xl font-bold text-stone-800 mb-4">Giriş: Kentsel Krizin Boyutları</h2>
+                        <p class="text-stone-600 leading-relaxed text-lg">
+                            Bu bölüm, Endonezya'nın karşı karşıya olduğu sosyo-ekolojik krizin nicel boyutlarını incelemektedir. Jakarta'nın deniz seviyesi altındaki yaşam mücadelesinden, planlı alanlar ile 'Kampung' (informel yerleşimler) arasındaki derin altyapı uçurumuna kadar, kırılganlıkların analizi sunulmaktadır.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <div class="bg-white rounded-lg border border-stone-100 p-6 shadow-sm">
+                            <h3 class="text-xl font-bold text-stone-800 mb-2">Batan Şehir Paradoksu (Jakarta)</h3>
+                            <p class="text-sm text-stone-500 mb-6">Aşırı yeraltı suyu çekimi, Jakarta'yı deniz seviyesi artışından çok daha hızlı bir şekilde sulara gömmektedir.</p>
+                            <div class="chart-container">
+                                <canvas id="subsidenceChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg border border-stone-100 p-6 shadow-sm">
+                            <h3 class="text-xl font-bold text-stone-800 mb-2">Kentsel Eşitsizlik Matrisi</h3>
+                            <p class="text-sm text-stone-500 mb-6">Kampung (informel yerleşimler) alanlarının formal kentsel alanlara göre beş temel risk faktöründeki kırılganlık kıyaslaması.</p>
+                            <div class="chart-container">
+                                <canvas id="vulnerabilityChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-restoratif" class="tab-content">
+                    <div class="mb-10">
+                        <h2 class="text-2xl font-bold text-stone-800 mb-4">Çözüm: Onarıcı (Restoratif) Yaklaşımlar</h2>
+                        <p class="text-stone-600 leading-relaxed text-lg">
+                            Modernizmin dayattığı kapalı ve betonarme sistemler tropikal iklimde iflas etmiştir. Bu bölüm, doğaya karşı inşa etmek yerine doğanın döngüleriyle uyumlu, yerel malzemelerin (özellikle Bambu) kullanıldığı restoratif mimari stratejileri ve paradigma değişimini aktarır.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                        <div class="bg-white rounded-lg border border-stone-100 p-6 shadow-sm">
+                            <h3 class="text-xl font-bold text-stone-800 mb-2">Beton Hegemonyasına Karşı Bambu</h3>
+                            <p class="text-sm text-stone-500 mb-6">Küresel Güney'de karbon emisyonlarını düşürmenin yolu malzeme devrimidir. Bambunun betonarmeye karşı üstün performans metrikleri.</p>
+                            <div class="chart-container">
+                                <canvas id="materialChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg border border-stone-100 p-6 shadow-sm">
+                            <h3 class="text-xl font-bold text-stone-800 mb-4">Paradigma Değişimi Süreci</h3>
+                            <div class="css-diagram-container">
+                                <div class="diagram-box bg-stone-700">
+                                    <span class="block text-sm font-normal text-stone-300 mb-1">Mevcut Durum</span>
+                                    Defansif Batı Tipi Mimari <br><span class="text-xs font-normal">(Beton, İklimlendirmeli, İçe Dönük)</span>
+                                </div>
+                                <div class="diagram-arrow"></div>
+                                <div class="diagram-box bg-orange-500">
+                                    <span class="block text-sm font-normal text-orange-200 mb-1">Ekolojik Sonuç</span>
+                                    Kentsel Isı Adası & Sel Felaketleri
+                                </div>
+                                <div class="diagram-arrow"></div>
+                                <div class="diagram-box bg-lime-600">
+                                    <span class="block text-sm font-normal text-lime-200 mb-1">Gelecek Vizyonu</span>
+                                    Restoratif Tropikal Mimari <br><span class="text-xs font-normal">(Sünger Şehir, Pasif Soğutma, Rumah Panggung)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-kapsayici" class="tab-content">
+                    <div class="mb-10">
+                        <h2 class="text-2xl font-bold text-stone-800 mb-4">Sentez: Toplumsal Dayanışma ve Kapsayıcılık</h2>
+                        <p class="text-stone-600 leading-relaxed text-lg">
+                            Mimarinin çevresel krizleri çözebilmesi için teknik olmanın ötesinde sosyal olması gerekir. Endonezya'nın geleneksel imece kültürü "Gotong Royong", tepeden inmeci (top-down) kentsel dönüşüme karşı katılımcı tasarımın temelini oluşturur.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-stone-50 border border-stone-200 p-8 rounded-xl relative overflow-hidden group hover:border-sky-300 transition-colors">
+                            <div class="absolute top-0 right-0 w-16 h-16 bg-red-100 rounded-bl-full flex items-center justify-center text-red-500 font-bold text-xl">X</div>
+                            <h4 class="text-xl font-bold text-stone-800 mb-3 mt-2">Tabula Rasa Yaklaşımı</h4>
+                            <p class="text-stone-600 text-sm">Eski gecekondu alanlarının (Kampung) tamamen yıkılıp yerine betonarme sosyal konutların yapılması. Bu yöntem sosyal dokuyu parçalar ve iklimsel sorunları artırır.</p>
+                        </div>
+
+                        <div class="bg-sky-50 border border-sky-200 p-8 rounded-xl relative overflow-hidden group hover:border-sky-400 transition-colors shadow-sm">
+                            <div class="absolute top-0 right-0 w-16 h-16 bg-sky-200 rounded-bl-full flex items-center justify-center text-sky-600 font-bold text-2xl">✓</div>
+                            <h4 class="text-xl font-bold text-sky-900 mb-3 mt-2">Gotong Royong (İmece)</h4>
+                            <p class="text-stone-700 text-sm">Yerel halkın katılımıyla, mimarların ve plancıların kolaylaştırıcı olduğu katılımcı tasarım. Çözümlerin dışarıdan dayatılmadığı, içeriden üretildiği model.</p>
+                        </div>
+
+                        <div class="bg-lime-50 border border-lime-200 p-8 rounded-xl relative overflow-hidden group hover:border-lime-400 transition-colors shadow-sm">
+                            <div class="absolute top-0 right-0 w-16 h-16 bg-lime-200 rounded-bl-full flex items-center justify-center text-lime-700 font-bold text-xl">★</div>
+                            <h4 class="text-xl font-bold text-lime-900 mb-3 mt-2">Örnek Vakalar</h4>
+                            <p class="text-stone-700 text-sm">SHAU Architects'in geri dönüştürülmüş malzemelerle yaptığı mikro-kütüphaneler veya Eko Prawoto'nun yerel işçilikle entegre bambu projeleri.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-12 bg-stone-900 rounded-xl p-8 text-center">
+                        <h3 class="text-2xl font-bold text-white mb-4">Sonuç Bildirgesi</h3>
+                        <p class="text-stone-300 max-w-4xl mx-auto text-lg">
+                            Endonezya örneğinde görüldüğü gibi, sürdürülebilirlik sadece teknolojik bir hedef değil; her mimari dokunuşta ekosistemi onaran ve dezavantajlı toplulukları kapsayan bir <span class="text-lime-400 font-bold">hayatta kalma pratiğidir</span>.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Tab Navigation Logic
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.getAttribute('data-target');
+                
+                // Remove active classes
+                tabBtns.forEach(b => b.classList.remove('active-tab-btn', 'border-sky-500'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active classes
+                btn.classList.add('active-tab-btn');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // Chart.js Label Wrapping Utility
+        function wrapLabel(label) {
+            const MAX_LENGTH = 16;
+            if (label.length <= MAX_LENGTH) return label;
+            
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            
+            words.forEach(word => {
+                if ((currentLine + word).length > MAX_LENGTH) {
+                    if (currentLine) lines.push(currentLine.trim());
+                    currentLine = word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            });
+            if (currentLine) lines.push(currentLine.trim());
+            return lines;
+        }
+
+        // Mandatory Tooltip Configuration for Array Labels
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // Data Definitions & Chart Initializations
+        
+        // 1. Line Chart: Subsidence vs Sea Level
+        const ctxSubsidence = document.getElementById('subsidenceChart').getContext('2d');
+        const rawSubLabels = ['2000', '2005', '2010', '2015', '2020', '2025 (Tahmin)', '2030 (Projeksiyon)'];
+        
+        new Chart(ctxSubsidence, {
+            type: 'line',
+            data: {
+                labels: rawSubLabels.map(wrapLabel),
+                datasets: [
+                    {
+                        label: 'Zemin Çökmesi (Kümülatif cm)',
+                        data: [0, -40, -100, -170, -250, -320, -400],
+                        borderColor: '#f97316', // Orange 500
+                        backgroundColor: 'rgba(249, 115, 22, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Deniz Seviyesi Artışı (cm)',
+                        data: [0, 2, 4, 6.5, 9, 12, 16],
+                        borderColor: '#0ea5e9', // Sky 500
+                        borderWidth: 3,
+                        borderDash: [5, 5],
+                        fill: false,
+                        tension: 0.1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { font: { family: "'Inter', sans-serif" } } },
+                    tooltip: commonTooltipConfig
+                },
+                scales: {
+                    y: {
+                        title: { display: true, text: 'Değişim (cm)' },
+                        grid: { color: '#f5f5f4' }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // 2. Radar Chart: Kampung vs Formal
+        const ctxVul = document.getElementById('vulnerabilityChart').getContext('2d');
+        const rawVulLabels = ['Taşkın / Sel Riski', 'Temiz Su Erişimi Zorluğu', 'Isı Adası Şiddeti', 'Altyapı Yetersizliği', 'Atık Yönetimi Eksikliği'];
+        
+        new Chart(ctxVul, {
+            type: 'radar',
+            data: {
+                labels: rawVulLabels.map(wrapLabel),
+                datasets: [
+                    {
+                        label: 'Kampung (İnformel)',
+                        data: [90, 80, 85, 95, 85],
+                        backgroundColor: 'rgba(249, 115, 22, 0.2)', // Orange
+                        borderColor: '#f97316',
+                        pointBackgroundColor: '#f97316',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Formal Planlı Alan',
+                        data: [35, 15, 60, 25, 20],
+                        backgroundColor: 'rgba(14, 165, 233, 0.2)', // Sky
+                        borderColor: '#0ea5e9',
+                        pointBackgroundColor: '#0ea5e9',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { font: { family: "'Inter', sans-serif" } } },
+                    tooltip: commonTooltipConfig
+                },
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(0,0,0,0.05)' },
+                        grid: { color: 'rgba(0,0,0,0.05)' },
+                        suggestedMin: 0,
+                        suggestedMax: 100,
+                        ticks: { display: false }
+                    }
+                }
+            }
+        });
+
+        // 3. Bar Chart: Material Impact
+        const ctxMaterial = document.getElementById('materialChart').getContext('2d');
+        const rawMatLabels = ['Karbon Ayak İzi (Negatif değer olumludur)', 'Deprem Esnekliği', 'Yerel Ulaşılabilirlik', 'Doğal İklimlendirme / Pasif Soğutma'];
+        
+        new Chart(ctxMaterial, {
+            type: 'bar',
+            data: {
+                labels: rawMatLabels.map(wrapLabel),
+                datasets: [
+                    {
+                        label: 'Betonarme',
+                        data: [90, 45, 65, 30],
+                        backgroundColor: '#a8a29e', // Stone 400
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'Bambu (Restoratif)',
+                        data: [-25, 95, 90, 85], 
+                        backgroundColor: '#84cc16', // Lime 500
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { font: { family: "'Inter', sans-serif" } } },
+                    tooltip: commonTooltipConfig
+                },
+                scales: {
+                    y: {
+                        title: { display: true, text: 'Performans Skoru / Etki' },
+                        grid: { color: '#f5f5f4' }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
